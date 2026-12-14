@@ -48,7 +48,7 @@ func inventory() {
 }
 
 func booking() {
-    let client = ClientBuilder().build()
+    let client = ClientBuilder().poolSize(40).build()
     let server = ServerBuilder()
         .addr("127.0.0.1").port(8100).build()
     bind(server, "/book", { key, seat, slow =>

@@ -4,3 +4,9 @@
 /studio/work/
 /dist/
 __pycache__/
+
+/lab/exercise
+/lab/*.log
+/lab/*.zip
+/lab/*.tar.gz
+/studio/.venv/
