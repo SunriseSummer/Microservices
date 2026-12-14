@@ -1,43 +1,42 @@
 # 最后一个座位 · 仓颉微服务开发
 
-[![《最后一个座位》](film/cover.jpg)](https://github.com/SunriseSummer/Microservices/releases/latest/download/Microservices.mp4)
+[![月桂剧场开票了](film/cover.jpg)](https://github.com/SunriseSummer/Microservices/releases/download/v2.0.0/Preview.mp4)
 
-**[下载 1080p 成片](https://github.com/SunriseSummer/Microservices/releases/latest/download/Microservices.mp4)**　·　[分镜索引](film/chapters.txt)　·　[中文字幕](film/Microservices.zh-CN.srt)　·　[逐镜讲稿](notes/transcript.md)　·　[实验手册](lab/README.md)　·　[参考资料](notes/reading.md)
+**[看 2 分 13 秒预览](https://github.com/SunriseSummer/Microservices/releases/download/v2.0.0/Preview.mp4)**　·　**[下载完整课程](https://github.com/SunriseSummer/Microservices/releases/download/v2.0.0/Microservices.mp4)**　·　[工程与实验](https://github.com/SunriseSummer/Microservices/releases/download/v2.0.0/Microservices-Source.zip)　·　[逐句讲稿](notes/transcript.md)　·　[实验手册](lab/README.md)　·　[延伸阅读](notes/reading.md)
 
-周五晚上八点，剧场开票。你按下确认，手机却只显示「请求超时」。票究竟有没有订上？现在再按一次，会发生什么？
+小林想买月桂剧场的七号座。手机转了几圈，弹出两个字「超时」。你会让他再按一次吗？
 
-这堂课面向已经掌握仓颉基础、第一次接触微服务和云端开发的学习者。我们从一条请求出发，用仓颉 1.0.6 和 stdx 1.0.6.1 写出订票与库存两个 HTTP 服务。抓住一次延迟回包，再通过重复提交、并发抢座、进程重启和消息重投，逐步找出可靠服务需要兑现的承诺。
+把时间倒回去。第一次，让申请在抵达库存之前丢失。第二次，让库存先占座，再弄丢回执。手机上看见的字完全相同，座位簿里却有两种答案。接下来，用仓颉写两个 HTTP 服务，亲手制造第二种情形。
 
-## 观看路线
+这堂课面向会写仓颉程序、第一次接触微服务和云端开发的学习者。第二版全长 **25 分 29 秒**，1080p，24 帧每秒，微软云扬普通话合成配音，八章导航，画面带中文字幕。另附 [321 条 SRT 字幕](film/Microservices.zh-CN.srt) 和 [32 段分镜索引](film/chapters.txt)。
 
-全片 29 分 03 秒，普通话合成男声采用微软云扬。MP4 含八章导航和画面内中文字幕，另附 419 条 SRT 字幕。播放器若自动加载同名字幕，可关闭外挂字幕。
+## 带着问题看
 
-| 起点 | 章节 | 最值得暂停想一想的问题 |
+| 起点 | 章节 | 暂停时可以试一试 |
 |---|---|---|
-| 00:00 | 一张票的边界 | 两次一模一样的超时，库存为什么会有两种结果？ |
-| 03:06 | 一次请求的旅程 | 座位号、操作标识和请求路径各自回答什么问题？ |
-| 06:23 | 写一个仓颉服务 | 把函数交给框架以后，究竟是谁在什么时候调用它？ |
-| 09:58 | 幂等与并发 | 为什么座位集合和回执簿必须一起保护？ |
-| 13:23 | 让故障可以重演 | 32 份请求里有 9 份没到库存，线索在哪？ |
-| 17:50 | 数据与事件 | 发完消息还没来得及记账就崩溃，怎样避免重复生效？ |
-| 21:35 | 服务上云 | 哪些实例能接单，哪一段调用消耗了最多时间？ |
-| 25:18 | 从测试到交付 | 总体超时率只有 0.29%，为什么还要暂停放量？ |
+| 00:00 | 谁能确认一张票 | 画两条路径，让顾客都看到超时，库存却得到不同结果。 |
+| 02:46 | 从请求到框架 | 给一张申请单填上名字，区分资源、操作和一次传输。 |
+| 05:50 | 读懂运行中的仓颉 | 找到闭包被登记的位置。第一份请求到达时，谁来调用它？ |
+| 08:57 | 幂等与并发 | 把两个线程的读写交错排开，找出第一处可能超卖的地方。 |
+| 12:04 | 故障实验室 | 库存延迟 900 毫秒回包，入口只等 300 毫秒。此刻查询会读到几？ |
+| 15:21 | 跨进程保存承诺 | 在写完业务、发出事件、记下确认三个位置分别模拟中断。 |
+| 18:41 | 让服务在云上运行 | 把耗时条对齐。把并行查询加速一倍，能省出几毫秒？ |
+| 22:05 | 发布与验收 | 总体超时率只有 0.29%，为什么还要暂停放量？ |
 
-## 推荐的第一次实验
+## 三个可以复现的推断
 
-1. 打开 [lab/README.md](lab/README.md)，配好工具链，执行 `bash check.sh`。观察 504 后的计数和同键重放结果。
-2. 对照 [Main.cj](lab/src/Main.cj)、[Kit.cj](lab/src/Kit.cj) 与 [Ledger.cj](lab/src/Ledger.cj)，把控制流从路由跟到受锁保护的决策。录像里的代码由这些文件直接绘制。
-3. 14:50 的连接池复盘来自制作期间遇到的真实故障。把连接上限设为 40 后，在本次环境中连续通过 20 轮 HTTP 回归。具体计数见 [验证输出](lab/verified.txt)，重复测试见 [运行记录](lab/regression.txt)。
-4. 暂停在 27:30，先写出防止旧取消请求误删新预订的例子，再查看[仓颉参考解](lab/exercise.cj)。
+1. **超时只能说明等待结束。** 运行 [实验手册](lab/README.md) 里的 `bash check.sh`。在 504 后独立查询，已占用数是 1。拿原键申请原座位，读到原先的成功回执。改为别的座位又会怎样？
+2. **先数答复，再数成交。** 32 个线程重放同一请求，得到 32 份成功答复，座位仍只占一个。32 个不同操作争下一个座位，只有一份成功。对照 [Ledger.cj](lab/src/Ledger.cj) 和 [实测输出](lab/verified.txt)。13:41 的连接池排查来自第一版制作期间的一次故障，[连续 20 轮记录](lab/regression.txt)对应本机调高连接上限后的结果。
+3. **同一个人也会买回同一个座位。** 23:46 开始的练习让一次旧取消晚到。先写出能暴露问题的操作顺序，再看[仓颉参考解](lab/exercise.cj)，验证新预订仍然有效。
 
-## 哪些部分实际运行过
+## 实验范围
 
-- **仓颉双进程实验**用 stdx.net.http 实现网络收发，课堂小框架统一路由接入、校验与响应。库存只在进程内保留，重启即清空。故障注入只面向本机回环环境。
-- **独立的 SQLite 实验**由 Python 标准库驱动，实际验证回滚、重开数据库、唯一约束和事件重投。它没有作为后端接入仓颉服务。
-- **生产设计推演**涵盖完整事务、补偿、服务发现、探针、可观测性、错误预算与发布。时延和灰度流量数字是教学算例。未部署真实集群或支付系统。
+仓颉 1.0.6 和 stdx 1.0.6.1 构建两个本机进程。课堂框架用 [Kit.cj](lab/src/Kit.cj) 统一接入、校验与响应，再由 [Main.cj](lab/src/Main.cj) 组装业务。组件职责参考 [NaiveToolkit](https://gitcode.com/zhangyin_gitcode/naivetoolkit)，详见[对照说明](notes/reading.md)。样例只使用内存保存占座和回执，重启库存会清空记录。
 
-框架职责参考了 [NaiveToolkit](https://gitcode.com/zhangyin_gitcode/naivetoolkit) 的组件划分。课程自建小框架，与参考项目的关系和进一步阅读路径见[组件对照](notes/reading.md)。
+[SQLite 实验](lab/outbox.py) 单独用 Python 标准库验证事务回滚、重开数据库、唯一约束和重复投递。它与仓颉服务分别运行。支付补偿、服务发现、探针、追踪与灰度发布通过动画推演，未接入真实支付或线上集群。
 
-## 重建和改编
+## 重建或改编
 
-[视频工程](studio/README.md) 包含 Skia 绘图、PyAV 编码、逐词对齐、云扬配音素材和程序合成的声音设计。字幕、章节、脚本与实验在同一仓库维护。若需核对成片和字幕，在 film 目录下执行 `sha256sum -c SHA256SUMS`。
+[制作说明](studio/README.md) 包含配音、绘图、混音和编码方式。[版本核验](notes/verification.md) 说明怎样比对实际视频帧、源码和实验输出。完整克隆后，在 film 目录运行 `sha256sum -c SHA256SUMS` 核对影片、预览、字幕和封面。下载工程压缩包可跳过两个成片文件，所有原始配音和重建脚本都包含在内。
+
+[第二版发布页](https://github.com/SunriseSummer/Microservices/releases/tag/v2.0.0)　·　[保留的第一版](https://github.com/SunriseSummer/Microservices/releases/tag/v1.0.0)

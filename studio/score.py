@@ -38,9 +38,9 @@ def cue(s,i,lead):
     subs=[];beats=[];k=0
     for line in s['lines']:
         beats.append(round(offsets[k][0]*FPS))
-        for seg in split(line):
+        for seg in ([line] if len(line)<=30 else split(line)):
             t=offsets[k][0]; k+=len(clean(seg))
-            text=seg.strip('，、。').replace('萨嘎','Saga').replace('第五零四那一行','504 那一行').replace('一点零点六版','1.0.6 版')
+            text=seg.strip('，、。').replace('一点零点六版','1.0.6 版')
             subs.append([max(0,round((t-.08)*FPS)),round((offsets[k-1][1]+.27)*FPS),text])
     for a,b in zip(subs,subs[1:]):a[1]=min(a[1],b[0])
     return subs,beats
@@ -59,14 +59,14 @@ def make():
     with sf.SoundFile(OUT/'mixdown.wav',mode='w',samplerate=SR,channels=2,subtype='PCM_24') as target:
         for order,s in enumerate(data,1):
             i=s['sid']
-            first=(i-1)%5==0 and i!=41; last=i==40
-            lead=2.35 if i==1 else (1.30 if first else .41)
+            first=(i-1)%4==0; last=i==32
+            lead=1.7 if i==1 else (1.05 if first else .38)
             x,rate=sf.read(f'voice/{i:02}.mp3')
             x=signal.resample_poly(x,SR,rate)
             x=signal.sosfilt(signal.butter(2,66,fs=SR,btype='highpass',output='sos'),x)
-            x*=.091/np.sqrt(np.mean(x*x))
-            x=np.tanh(x*1.13)
-            frames=math.ceil((lead+len(x)/SR+(4.1 if last else .42 if i%5==0 else .03))*FPS)
+            x*=.088/np.sqrt(np.mean(x*x))
+            x=.81*np.tanh(x*1.42)
+            frames=math.ceil((lead+len(x)/SR+(4.1 if last else .42 if i%4==0 else .03))*FPS)
             subs,beats=cue(s,i,lead)
             s.update(i=i,frames=frames,base=base,subs=subs,beats=beats)
             if first:chapters.append([base,s['name']])
@@ -76,12 +76,19 @@ def make():
                 for j,pitch in enumerate([0,7,14,15 if root in (45,40,38) else 16,22]):
                     instrument(buf,.04+j*.29,root+pitch,.048/(1+j*.28),5,.19*(-1)**j)
                     instrument(buf,.05+j*.18,root+pitch,.010,11,.24*(-1)**j,True)
-            if i%5==0:
+            if i%4==0:
                 for j,p in enumerate([76,71,69,64,57] if last else [67,64,59]):
                     instrument(buf,frames/FPS-(5.6 if last else 3.3)+j*.32,p,.026 if not last else .043,3.5,.16*(-1)**j)
-            if i in (2,8,19,20,21,22,23,25,28,29,38,39):
+            if i in (1,2,5,6,13,14,15,17,18,19,21,22,23,24,26,28,30,31,32):
                 for k,beat in enumerate(beats[1:]):
-                    instrument(buf,beat/FPS,[69,76,72][k],.016,.53)
+                    if k in (1,4,7):
+                        instrument(buf,beat/FPS,[76,72,69][k//3],.014,.65)
+                    if k in (2,6) and i in (1,5,13,14,17,18,22,23,31,32):
+                        rng=np.random.default_rng(i*100+k)
+                        fx=signal.sosfilt(signal.butter(2,[600,4700],fs=SR,btype='bandpass',output='sos'),rng.normal(size=8100))
+                        fx*=.027*np.exp(-np.arange(len(fx))/1300)
+                        pos=beat*R+int(.42*SR)
+                        buf[pos:pos+len(fx)]+=fx[:,None]
             # Early, quiet reflections on the chapter punctuation only.
             for delay,gain in [(.119,.13),(.227,.09),(.351,.07)]:
                 d=int(delay*SR);buf[d:]+=buf[:-d,::-1]*gain

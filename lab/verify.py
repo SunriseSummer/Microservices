@@ -20,6 +20,21 @@ def request(key=None, seat="A7", slow=False, method="POST", count=False):
     finally:
         c.close()
 
+def duplicate_header(name):
+    """Send repeated header lines exactly as in the classroom example."""
+    c=HTTPConnection("127.0.0.1",8100,timeout=5)
+    try:
+        c.putrequest("POST","/book")
+        c.putheader("X-Seat","A7")
+        c.putheader("Idempotency-Key","K7")
+        c.putheader(name, "A8" if name=="X-Seat" else "K8")
+        c.putheader("Content-Length","0")
+        c.endheaders()
+        response=c.getresponse()
+        return response.status,response.read().decode()
+    finally:
+        c.close()
+
 def check(label, got, want):
     if got != want:
         raise AssertionError((label, got, want))
@@ -60,6 +75,8 @@ def main():
             check("bad seat",request("K7","A0"),(400,"invalid_input"))
             check("bad key",request("!"),(400,"invalid_input"))
             check("wrong method",request("K7",method="GET"),(405,"post_only"))
+            check("duplicate seat",duplicate_header("X-Seat"),(400,"invalid_input"))
+            check("duplicate key",duplicate_header("Idempotency-Key"),(400,"invalid_input"))
             check("before",request(count=True),(200,"0"))
             check("K7 A7 delay 900ms",request("K7",slow=True),(504,"unknown"))
             check("after timeout",request(count=True),(200,"1"))

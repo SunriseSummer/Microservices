@@ -4,6 +4,8 @@ no key                 400 invalid_input
 bad seat               400 invalid_input
 bad key                400 invalid_input
 wrong method           405 post_only
+duplicate seat         400 invalid_input
+duplicate key          400 invalid_input
 before                 200 0
 K7 A7 delay 900ms      504 unknown
 after timeout          200 1

@@ -2,14 +2,14 @@
 
 | 章节 | 推荐材料 | 带着问题阅读 |
 |---|---|---|
-| 一张票的边界 | [领域分析与微服务边界](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis) | 哪条必须立即成立的业务规则决定数据所有权？ |
-| 一次请求的旅程 | [RFC 9110 HTTP 语义](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS 关于幂等接口的设计](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | 为什么重复 POST 的结果取决于应用层约定？ |
-| 写一个仓颉服务 | [仓颉 1.0.6](https://cangjie-lang.cn/download/1.0.6) · [stdx HTTP 源码及文档](https://gitcode.com/Cangjie/cangjie_stdx/tree/v1.0.6.1/doc/libs_stdx/net/http) · [NaiveToolkit](https://gitcode.com/zhangyin_gitcode/naivetoolkit) | 服务代码中哪些部分适合抽到框架，哪些应该留给业务？ |
+| 谁能确认一张票 | [领域分析与微服务边界](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis) | 哪条必须立即成立的业务规则决定数据所有权？ |
+| 从请求到框架 | [RFC 9110 HTTP 语义](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS 关于幂等接口的设计](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | 为什么重复 POST 的结果取决于应用层约定？ |
+| 读懂运行中的仓颉 | [仓颉 1.0.6](https://cangjie-lang.cn/download/1.0.6) · [stdx HTTP 源码及文档](https://gitcode.com/Cangjie/cangjie_stdx/tree/v1.0.6.1/doc/libs_stdx/net/http) · [NaiveToolkit](https://gitcode.com/zhangyin_gitcode/naivetoolkit) | 服务代码中哪些部分适合抽到框架，哪些应该留给业务？ |
 | 幂等与并发 | [PostgreSQL 的 INSERT 和冲突处理](https://www.postgresql.org/docs/current/sql-insert.html) | 多个实例同时写入，谁裁定座位的唯一归属？ |
-| 让故障可以重演 | [超时、重试、退避与抖动](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) | 预算快用完时，再等一次的价值有多大？ |
-| 数据与事件 | [事务发件箱](https://microservices.io/patterns/data/transactional-outbox.html) · [幂等消费者](https://microservices.io/post/microservices/patterns/2020/10/16/idempotent-consumer.html) · [Saga](https://microservices.io/patterns/data/saga.html) | 如果发送完成后、确认写回前进程停止，谁会看到两次投递？ |
-| 服务上云 | [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [探针](https://kubernetes.io/docs/concepts/workloads/pods/probes/) · [OpenTelemetry 上下文传播](https://opentelemetry.io/docs/concepts/context-propagation/) · [对象级授权](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) | 什么故障能通过重启恢复？为什么追踪标识不能用来授权？ |
-| 从测试到交付 | [制定服务水平目标](https://sre.google/workbook/implementing-slos/) · [金丝雀发布](https://sre.google/workbook/canarying-releases/) · [并行变更](https://martinfowler.com/bliki/ParallelChange.html) | 新版只接 5% 的流量时，怎么评估局部回归？ |
+| 故障实验室 | [超时、重试、退避与抖动](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) | 预算快用完时，再等一次的价值有多大？ |
+| 跨进程保存承诺 | [事务发件箱](https://microservices.io/patterns/data/transactional-outbox.html) · [幂等消费者](https://microservices.io/post/microservices/patterns/2020/10/16/idempotent-consumer.html) · [Saga](https://microservices.io/patterns/data/saga.html) | 如果发送完成后、确认写回前进程停止，谁会看到两次投递？ |
+| 让服务在云上运行 | [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [探针](https://kubernetes.io/docs/concepts/workloads/pods/probes/) · [OpenTelemetry 上下文传播](https://opentelemetry.io/docs/concepts/context-propagation/) · [对象级授权](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) | 什么故障能通过重启恢复？为什么追踪标识不能用来授权？ |
+| 发布与验收 | [制定服务水平目标](https://sre.google/workbook/implementing-slos/) · [金丝雀发布](https://sre.google/workbook/canarying-releases/) · [并行变更](https://martinfowler.com/bliki/ParallelChange.html) | 新版只接 5% 的流量时，怎么评估局部回归？ |
 
 ## 对照 NaiveToolkit 阅读课堂框架
 

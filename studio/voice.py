@@ -10,15 +10,15 @@ def scenes():
             ch+=1
             name,english=lines.pop(0)[2:].split(' / ')
         mode,title,*tags=lines.pop(0).split('|')
-        assert len(lines)==4, (title, lines)
-        sid=41 if mode=="pool" else 1+sum(s["mode"]!="pool" for s in out)
+        assert len(lines)==10, (title, lines)
+        sid=len(out)+1
         out.append(dict(sid=sid,ch=ch,name=name,en=english,mode=mode,title=title,tags=tags,lines=lines))
     return out
 
 async def record(i,s,sem):
     spoken=''.join(s['lines'])
     voice='zh-CN-YunyangNeural'
-    rate='-3%'
+    rate='+1%'
     key=hashlib.sha256((spoken+voice+rate).encode()).hexdigest()
     f=Path(f'voice/{i:02d}')
     meta=f.with_suffix('.json')
