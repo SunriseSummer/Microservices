@@ -1,0 +1,6 @@
+/lab/theatre
+/lab/*.cjo
+/lab/runtime.log
+/studio/work/
+/dist/
+__pycache__/

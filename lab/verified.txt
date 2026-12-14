@@ -1,0 +1,24 @@
+Cangjie Compiler: 1.0.6 (cjnative)
+Target: x86_64-unknown-linux-gnu
+no key                 400 invalid_input
+bad seat               400 invalid_input
+bad key                400 invalid_input
+wrong method           405 post_only
+before                 200 0
+K7 A7 delay 900ms      504 unknown
+after timeout          200 1
+K7 A7 replay           201 held:A7
+K7 A8 changed          409 key_mismatch
+K8 A7 other            409 taken
+K8 A7 replay           409 taken
+32 replays A7          ((201, 'held:A7'), 32)
+after replay           200 1
+32 distinct A8         ((201, 'held:A8'), 1) ((409, 'taken'), 31)
+final                  200 2
+no upstream            502 unknown
+restart                200 0
+PASS
+rollback               holds=0 outbox=0
+reopen                 holds=1 outbox=1
+redelivery             deliveries=2 effects=1
+PASS
