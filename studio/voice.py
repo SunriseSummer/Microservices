@@ -1,6 +1,8 @@
 import asyncio, edge_tts, json, re, hashlib, sys
 from pathlib import Path
 
+ILLUSTRATIONS = [1, 9, 12, 7, 5, 8, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+
 def scenes():
     out=[]; ch=0
     for block in Path('script.txt').read_text().strip().split('\n\n'):
@@ -12,7 +14,7 @@ def scenes():
         mode,title,*tags=lines.pop(0).split('|')
         assert len(lines)==10, (title, lines)
         sid=len(out)+1
-        out.append(dict(sid=sid,ch=ch,name=name,en=english,mode=mode,title=title,tags=tags,lines=lines))
+        out.append(dict(sid=sid,viz=ILLUSTRATIONS[sid-1],ch=ch,name=name,en=english,mode=mode,title=title,tags=tags,lines=lines))
     return out
 
 async def record(i,s,sem):

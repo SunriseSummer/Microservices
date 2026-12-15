@@ -50,7 +50,7 @@ def launch(role, port, log):
                 with socket.create_connection(("127.0.0.1",port),0.1): break
             except OSError: time.sleep(.05)
         else: raise RuntimeError("startup timeout")
-        yield
+        yield p
     finally:
         p.terminate()
         try: p.wait(timeout=3)

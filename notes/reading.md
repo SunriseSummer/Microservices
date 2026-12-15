@@ -2,9 +2,9 @@
 
 | 章节 | 推荐材料 | 带着问题阅读 |
 |---|---|---|
-| 谁能确认一张票 | [领域分析与微服务边界](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis) | 哪条必须立即成立的业务规则决定数据所有权？ |
-| 从请求到框架 | [RFC 9110 HTTP 语义](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS 关于幂等接口的设计](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | 为什么重复 POST 的结果取决于应用层约定？ |
-| 读懂运行中的仓颉 | [仓颉 1.0.6](https://cangjie-lang.cn/download/1.0.6) · [stdx HTTP 源码及文档](https://gitcode.com/Cangjie/cangjie_stdx/tree/v1.0.6.1/doc/libs_stdx/net/http) · [NaiveToolkit](https://gitcode.com/zhangyin_gitcode/naivetoolkit) | 服务代码中哪些部分适合抽到框架，哪些应该留给业务？ |
+| 跑通两个微服务 | [领域分析与微服务边界](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis) | 哪条必须立即成立的业务规则决定数据所有权？ |
+| 设计契约和框架 | [RFC 9110 HTTP 语义](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS 关于幂等接口的设计](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | 为什么重复 POST 的结果取决于应用层约定？ |
+| 设计契约和框架 | [仓颉 1.0.6](https://cangjie-lang.cn/download/1.0.6) · [stdx HTTP 源码及文档](https://gitcode.com/Cangjie/cangjie_stdx/tree/v1.0.6.1/doc/libs_stdx/net/http) · [NaiveToolkit](https://gitcode.com/zhangyin_gitcode/naivetoolkit) | 服务代码中哪些部分适合抽到框架，哪些应该留给业务？ |
 | 幂等与并发 | [PostgreSQL 的 INSERT 和冲突处理](https://www.postgresql.org/docs/current/sql-insert.html) | 多个实例同时写入，谁裁定座位的唯一归属？ |
 | 故障实验室 | [超时、重试、退避与抖动](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) | 预算快用完时，再等一次的价值有多大？ |
 | 跨进程保存承诺 | [事务发件箱](https://microservices.io/patterns/data/transactional-outbox.html) · [幂等消费者](https://microservices.io/post/microservices/patterns/2020/10/16/idempotent-consumer.html) · [Saga](https://microservices.io/patterns/data/saga.html) | 如果发送完成后、确认写回前进程停止，谁会看到两次投递？ |
@@ -26,5 +26,5 @@ NaiveToolkit 将依赖注入、校验、日志、健康检查和领域基础设�
 ## 三道延伸题
 
 1. 有效操作键只保留一天，离线手机三天后才重试。此时旧键可能重新变成新键。比较保留订单号、拒绝过期请求和提供查单接口三种做法的成本。
-2. 把库存读取延迟移进互斥锁内部。测量另一个座位的延迟分布。通过控制变量区分排队等待、网络读取和数据库执行时间。
+2. 把库存回包前的等待移进互斥锁内部。测量另一个座位的延迟分布。通过控制变量区分排队等待、网络读取和数据库执行时间。
 3. 新旧版本各有不同用户群。旧版有十万请求，新版只有十个。分别给出观察指标、继续抽样的条件、暂停放量的条件和回滚后核对数据的办法。

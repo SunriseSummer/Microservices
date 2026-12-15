@@ -1,5 +1,9 @@
 Cangjie Compiler: 1.0.6 (cjnative)
 Target: x86_64-unknown-linux-gnu
+entry restart          201 held:A7, count=1
+inventory offline      502 unknown
+four requests          504 201 409 409, counts=1 1 1 1
+PASS
 no key                 400 invalid_input
 bad seat               400 invalid_input
 bad key                400 invalid_input

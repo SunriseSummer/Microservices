@@ -1,0 +1,56 @@
+{
+  "initial": {
+    "key": "K7",
+    "seat": "A7",
+    "delay": false,
+    "status": 201,
+    "body": "held:A7",
+    "count": 1
+  },
+  "entry_restarted": {
+    "key": "K7",
+    "seat": "A7",
+    "delay": false,
+    "status": 201,
+    "body": "held:A7",
+    "count": 1
+  },
+  "inventory_down": [
+    502,
+    "unknown"
+  ],
+  "cases": [
+    {
+      "key": "K7",
+      "seat": "A7",
+      "delay": true,
+      "status": 504,
+      "body": "unknown",
+      "count": 1
+    },
+    {
+      "key": "K7",
+      "seat": "A7",
+      "delay": false,
+      "status": 201,
+      "body": "held:A7",
+      "count": 1
+    },
+    {
+      "key": "K7",
+      "seat": "A8",
+      "delay": false,
+      "status": 409,
+      "body": "key_mismatch",
+      "count": 1
+    },
+    {
+      "key": "K8",
+      "seat": "A7",
+      "delay": false,
+      "status": 409,
+      "body": "taken",
+      "count": 1
+    }
+  ]
+}

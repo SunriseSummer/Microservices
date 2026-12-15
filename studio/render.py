@@ -8,19 +8,17 @@ from concurrent.futures import ProcessPoolExecutor
 shots=json.loads(Path('work/timeline.json').read_text())
 def frame(s,f,target):
     a.cv=sk.Canvas(target,colorType=sk.ColorType.kRGBA_8888_ColorType)
-    t=f/24;i=s['i'];starts=s['beats']+[s['frames']]
+    t=f/24;i=s['viz'];starts=s['beats']+[s['frames']]
     b=max([0]+[j for j in range(10) if f>=starts[j]-3])
     st=0 if b==0 else starts[b]-3;stop=starts[b+1]-3
     p=a.cl((f-st)/max(1,stop-st));k=a.ease(p*3.05)
-    if i==32 and b in (0,4,9):a.cv.drawImage(a.base(s["ch"]),0,0)
-    else:a.header(s,t)
-    if i<=4 or i==32:a.stories(i,b,t,p,k)
-    elif i<=8:a.contract(i,b,t,p,k)
-    elif i<=12 or i in (14,31):a.editor(i,b,t,p,k)
+    a.header(s,t)
+    if i in (1,5,8,32):a.architecture(i,b,t,p,k)
+    elif i in (7,9,10,11,12,14,31):a.editor(i,b,t,p,k)
     elif i<=20:a.failure(i,b,t,p,k)
     else:a.clouds(i,b,t,p,k)
     a.caption(s,f)
-    if f<12 and i>1:
+    if f<12 and s["i"]>1:
         q=1-a.ease(f/12);a.r(0,0,1920*q,1080,a.BG);a.r(1920*q,0,16,1080,a.K,0,q)
     if i==32 and f>s['frames']-30:a.r(0,0,1920,1080,a.BG,0,a.ease((f-s['frames']+30)/30))
 def preview(ids):
@@ -36,7 +34,7 @@ def preview(ids):
 def make(n):
     import av
     from ctypes.util import find_library
-    s=shots[n-1];path=Path(f'work/part{n:02}.mp4')
+    s=shots[n-1];i=s['viz'];path=Path(f'work/part{n:02}.mp4')
     if path.exists():return
     t0=time.time();buf=np.empty((1080,1920,4),np.uint8)
     yuv=ct.CDLL(find_library('yuv')).ABGRToI420 if find_library('yuv') else None
@@ -45,7 +43,7 @@ def make(n):
         v=out.add_stream('libx264',rate=24)
         v.cctx.width=1920;v.cctx.height=1080;v.cctx.pix_fmt='yuv420p';v.time_base=Fraction(1,24)
         v.cctx.time_base=Fraction(1,24);v.cctx.thread_count=3
-        v.cctx.options={'crf':'20' if n in (18,19,25,29,32) else '18','preset':'medium' if n in (18,19,25,29,32) else 'veryfast','tune':'animation','g':'96','bf':'2','x264-params':'aq-mode=2:deblock=-1,-1'}
+        v.cctx.options={'crf':'20' if i in (18,19,32) else '18','preset':'veryfast','tune':'animation','g':'96','bf':'2','x264-params':'aq-mode=2:deblock=-1,-1'}
         for f in range(s['frames']):
             frame(s,f,buf)
             if yuv:

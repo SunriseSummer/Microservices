@@ -288,159 +288,6 @@ def link(x,y,u,v,q,c=J,kind='sheet',name='',bend=0,stop=1):
     elif kind=='dot':dot(a,h,16,c)
     elif kind=='cross':check(a,h,.62,R,False)
     if name and kind!='sheet':tx(a,h-56,name,27,c,'b')
-def scene_open(b,t,p,k,final=False):
-    if b<2 and not final or (final and b in (0,4,9)):
-        # Street, proscenium and a layered landscape at dusk.
-        dot(1420,456,371,'DDEADF')
-        dot(1485,389,230,'F8DEAC')
-        dot(1572,317,89,'FFF4CB')
-        cloud(1158+28*sin(t*.26),252,.64);cloud(1640-25*sin(t*.33),408,.64)
-        for j in range(5):
-            x=995+j*192;h=[142,194,160,240,138][j]
-            r(x,695-h,160,h,'BDD6C6',12)
-            for l in range(3):
-                for u in range(2):r(x+25+l*45,725-h+u*56,24,37,'E6EDDD',10)
-        ov(1383,734,491,106,'D5E6D5')
-        for d in (-1,1):
-            x=1390+410*d;line(x,742,x,521,E,8)
-            for j in range(6):
-                leaf(x,713-j*28,1.34+sin(j)*.4,(-1)**j*44+5*sin(t+j),[J,K,E][j%3])
-            pot(x-48*d,771,.85,t)
-        theatre(1390,759,1.12+.045*ease(t*.27),t)
-        for j in range(6):
-            a=t*.6+j;star(1140+(j%3)*202+33*sin(a),196+(j%2)*195+16*cos(a),.58+.25*sin(a),Y)
-        if not final and b==1:seat(1405,691,1.12*ease(.55+p*2),C)
-        if final:ticket(1365,630,.97,-8+4*sin(t*.53),'A7','K7','已留座');check(1552,714,1)
-        tx(117,216,'仓 颉  ·  微 服 务 开 发',36,J,'b','l')
-        tx(103,415,'最后一个座位' if not final else '答案，在回执里',112,I,'s','l',872)
-        tx(119,495,'T H E   L A S T   S E A T',30,S,'m','l')
-        line(120,558,742,558,J,2,.38);star(775,558,.75,C)
-        if not final:
-            tx(118,673,'一张票，怎样只卖一次？' if b==0 else '第一排，七号座。',51,R,'s','l')
-            tx(121,768,'CANGJIE    /    1.0.6',27,S,'m','l')
-        else:
-            tx(118,660,['再按一次，安全吗？','','','','同一份申请，同一张回执。','','','','','在最不巧的时刻，验证承诺。'][b],45,J,'s','l',842)
-            tx(118,751,'github.com/SunriseSummer/Microservices',25,S,'m','l')
-        return
-    if not final:
-        tx(112,134,'最后一个座位',62,I,'s','l')
-        tx(1809,126,'月桂剧场   /   20:00',30,J,'b','r')
-        if b<=4:
-            dot(587,549,306,'F7DEBF')
-            person(514,547,1.71,0,t)
-            m=('确认预订' if b==2 and p<.55 else '等待回执' if b<3 or b==3 and p<.6 else '超时')
-            phone(984,545,1.48,m,R if m=='超时' else J,t)
-            if b==2:dot(1000,744,31+33*p,C,.62,5)
-            if b>2:watch(1495,439,1.05,p if b==3 else 1,'TIME',C)
-            if b==4:
-                tag(1503,670,'再按一次？',J);tag(1503,787,'再等一等？',R)
-            elif b==3:label(1486,714,'没有收到答复')
-            else:pot(1456,798,1.73,t)
-        elif b==5:
-            theatre(949,800,1.14+.18*p,t)
-            for side in (-1,1):
-                for j in range(8):r(936+side*(120+62*j+602*ease(p)),242,72,590,R if j%2 else C,33)
-        else:
-            for j,(obj,txt,d,sub) in enumerate([('doc','申请单','K7','A7'),('db','座位簿','1',''),('ticket','回执','A7','K7')]):
-                x=395+565*j;z=[1.16,1.15,.86][j]
-                u=ease(p*3.3-j*.77) if b==6 else 1
-                if u<=0:continue
-                node(x,512-32*sin(pi*p+j)*u if b==7 else 514,obj,z*u,t,[N,K,J][j],d,sub)
-                label(x,772,txt)
-                if b>=8 and j<2:link(x+166,515,x+330,515,p,J,'dot' if j==0 else 'cross')
-            if b==9:message('同样的超时，两种不同的事实',b)
-    else:
-        if b in (1,2,3,5):
-            phone(336,552,1,'再确认' if b!=5 else '查单',J,t)
-            paper(955,537,1.33,'K7',J,-6+2*sin(t),'A7')
-            db(1537,546,1.36,K,'?' if b==5 else '1')
-            link(487,515,788,515,p,J,'sheet')
-            link(1124,515,1353,515,p,J,'tick' if b!=5 else 'cross')
-            message(['','保留操作键','回执仍然有效','相同的座位，相同的键','','回执不可用时，先查单'][b],b)
-        else:
-            for j,(obj,txt,w) in enumerate([('lock','谁守住规则？',''),('ticket','如何认出重试？','A7'),('db','重启还剩什么？','1')]):
-                x=380+j*580;z=1.27 if j!=1 else .75
-                node(x,497,obj,z*(1+.13*sin(pi*p)*(j==min(2,b-6))),t,J if j<2 else K,w,'K7')
-                label(x,776,txt,c=J if j<=b-6 else S)
-def stories(i,b,t,p,k):
-    if i==1:return scene_open(b,t,p,k)
-    if i==32:return scene_open(b,t,p,k,True)
-    if i==2:
-        if b==4:
-            for j in range(8):
-                u=cl(1.36-p*1.7+j*.06)
-                dot(392+160*j,553,13+12*u,J if u>.6 else C)
-            tx(960,452,'把断点移到回程',67,I,'s')
-            arrow(1542,638,1542-1160*ease(p),638,R,6);return
-        if b>=8:
-            for j in range(2):
-                x=510+900*j;phone(x-182,523,.94,'超时',R,t)
-                seat(x+165,537,1.15+.08*math.sin(p*pi)*(b==9),C if j else K,'A7',j)
-                if b==8:focus(x-182,523,260,417,p,R)
-                else:focus(x+165,535,337,320,p,J if j else N)
-                label(x,824,['请求没到 · 仍然空着','回执没到 · 已被占用'][j])
-            line(960,303,960,820,F,3);return
-        phone(300,522,.98,'超时' if b in [3,7] and p>.47 else '等待回执',R,t)
-        theatre(935,699,.7,t,'订票窗口')
-        seat(1590,553,1.39,K if b<6 else C,'A7',b>=6)
-        label(300,826,'小林');label(935,826,'订票入口');label(1590,826,'库存')
-        link(452,548,700,548,p,J,'sheet' if b in [0,5] else None)
-        link(1168,548,1380,548,p if b in [1,6] else 1,J,'sheet' if b in [1,6] else None,stop=.58 if b==1 else 1)
-        if b in (1,2,3) and (b!=1 or p>.58):check(1284,546,.87,R,False)
-        if b==7:link(1374,336,468,336,p,C,'mail',stop=.68);check(756,336,.7*ease((p-.45)*3),R,False)
-        elif b in [2,3,6]:tag(1560,303,'已占用' if b==6 else '空座',J if b==6 else N)
-        return
-    if i==3:
-        if b<4:
-            person(370+155*ease(p) if b==0 else 525,519,1.21,0,t)
-            seat(960,498,1.32,C,'A7',b>1)
-            person(1525-133*ease(p) if b<=1 else 1392,519,1.21,1,t)
-            label(512,799,'小林');label(1392,799,'小陈')
-            if b<2:ticket(652,627,.48,-11+6*p);ticket(1260,627,.48,12-6*p,'A7','K8')
-            else:
-                tag(959,756,'有效预订 ≤ 1',J);check(1211,432,.66,R,False)
-                if b==2:ticket(1395-139*ease(p),623,.49,10+15*p,'A7','K8','无效',R)
-                else:focus(961,494,408,370,p,J);ticket(503+130*ease(p),630,.5,-11+12*p)
-        elif b<7:
-            for j in range(2):
-                x=570+j*766
-                seat(x,561,1.33,C if not j else K,'A7',not j)
-                tag(x,318,['周五','周六'][j],J if b==6 or not j else S)
-                label(x,812,'周五  ×  A7' if not j else '周六  ×  A7',c=J if b==6 else I)
-            if b<6:
-                check(961,512,1.13,R,False)
-                focus(570 if b==4 else 1336,554,388,368,p,R)
-                if b==4:ticket(550+240*ease(p),675,.58,2-7*p,'A7','K7','周五场')
-                if b==5:paper(1138+195*ease(p),671,.69,'周六',N,-6+13*p,'A7')
-            else:star(961,519,1.5+sin(p*pi),Y);link(788,447,1120,447,p,N,'dot')
-        else:
-            for j,(kind,txt,d,sub) in enumerate([('doc','排期','节目','加演'),('ticket','渠道','A7','折扣'),('db','库存','1','')]):
-                x=380+j*580
-                node(x,503,kind,[1.08,.72,1.18][j],t,[N,C,K][j],d,sub)
-                label(x,758,txt)
-            if b>=8:lock(1660,517,.87+.13*ease(p))
-            message(['只有库存有权占座','只有库存有权占座','不变量 · 同场同座，至多一份有效预订'][b-7],b)
-        return
-    if i==4:
-        if b<4:
-            panel(267,312,1390,440,'E2EBDD',36)
-            for j,(kind,txt) in enumerate([('doc','排期'),('ticket','预订'),('db','库存')]):
-                x=526+j*435;z=[.84,.54,.89][j]
-                node(x,506,kind,z*(ease(p*4-j) if b==1 else 1),t,[N,C,K][j],['节目','A7','1'][j],['周五','K7',''][j])
-                label(x,695,txt)
-                if j<2 and b>=2:link(x+142,517,x+282,517,p,J,'dot')
-            if b==0:person(228,569,.9,0,t);person(1681,569,.9,1,t)
-            message(['两人负责整座剧场','模块分工','同一进程内的函数调用','模块化单体 · 一次部署'][b],b)
-        else:
-            for j in range(3):
-                y=361+j*192
-                paper(318,y,.56,'渠道 '+str(j+1),[C,J,N][j],0,'折扣')
-                link(404,y,790,536,p,[C,J,N][j],'sheet' if b!=5 else 'cross')
-            theatre(961,654,.56,t,'预订');db(1544,526,1.28,K,'1')
-            link(1152,538,1372,538,p,J,'cross' if b in [7,9] else 'sheet')
-            if b>=6:dash(1260,301,1260,781,R);tx(1262,272,'网络边界',28,R,'b')
-            label(954,782,'预订策略');label(1544,782,'座位归属')
-            message(['渠道变多','共同改表，发布相互牵制','通过契约申请占座','独立发布，多一次远程调用','收益 · 减少同步协调','成本 · 处理超时、兼容与运维'][b-4],b)
 def focus(x,y,w,h,p,c=J):
     # Animated corner marks follow the object referred to by the speaker.
     a=9+16*(1-ease(2*p)) + 4*cos(p*5)
@@ -461,98 +308,10 @@ def flow(seq,b,p,t,sel=None,colors=(N,J,K),active=None):
         label(x,778,name,c=c if emph else I)
     for j in range(len(xs)-1):
         link(xs[j]+218,505,xs[j+1]-218,505,p,colors[j],active[j] if active and j<len(active) else 'dot')
-def contract(i,b,t,p,k):
-    if i==5:
-        panel(150,304,882,513,WHT,24)
-        tx(204,367,'预订申请',33,I,'s','l')
-        tx(979,362,'HTTP  /  REQUEST',24,S,'m','r')
-        fields=['POST  /book','Idempotency-Key: '+('K8' if b==5 else 'K7'),'X-Seat: A7','Trace ID: '+('T2' if b>=7 else 'T1')]
-        selected=[0,0,1,2,2,1,1,3,2,1][b]
-        for j,l in enumerate(fields):
-            y=437+104*j;line(194,y-38,985,y-38,F,1.9)
-            if j==selected:r(193,y-30,786*ease(p*1.5),77,[P,'FBE8CF',P,'DFE9F0'][j],8)
-            if b>=min(7,[0,2,3,7][j]):
-                tx(221,y+22,l,41,[I,R,J,N][j],'m','l')
-            else:dash(220,y+4,624,y+4,F)
-        if b<=1:theatre(1431,713,.83,t,'预订窗口');link(1027,467,1212,467,p,J,'sheet')
-        if b in [2,3]:ticket(1435,545,.99,-8+7*ease(p));focus(1435+(188 if b==2 else -47),545,108 if b==2 else 155,139,p)
-        if b in (4,5,6):
-            for j in range(2):
-                x=1293+j*309;person(x,451,.75,j if b<6 else 0,t)
-                tag(x,710,'K8  /  A7' if j and b==5 else 'K7  /  A7',C if j and b==5 else J)
-            focus(1600,710,204,66,p,R if b==5 else J)
-        if b>=7:
-            for j,(txt,n) in enumerate(zip(['座位','购买意图','调用链'],['A7','K7','T1 → T2'])):
-                y=401+j*143;tx(1188,y+23,txt,37,S,'cn','l');tx(1720,y+28,n,47,[J,R,N][j],'b','r')
-                line(1195,y+66,1720,y+66,F,2)
-            focus(1454,416+143*([2,0,1][b-7]),569,91,p)
-        message(['能跨机器传递的约定','动作和路径','一次购买的标识','同一场，开放 A7 和 A8','同座位，两位观众','不同意图，不同键','同一意图，用原键','新请求可以有新的追踪号','资源、意图与通信','重试要重放原来的意图'][b],b)
-    elif i==6:
-        if b==0:
-            ticket(490,552,.92,-6);arrow(793,550,1053,550,J)
-            for j in range(2):
-                y=393+j*278;check(1355,y,1.13,[J,R][j],j==0);tx(1451,y+18,['成功','失败'][j],46,I,'b','l')
-            tx(1180+80*ease(p),576,'?',102,Y,'r');return
-        if b<6:
-            c=[J,J,R,R,R,N][b];state=['','201','409','409','409','504'][b]
-            if b==5:watch(381,527,1.14,p,'300 ms')
-            elif b==3 or b==4:ticket(392,544,.89,-7,'A8','K7','座号已更改',R)
-            else:seat(372,538,1.46,C,'A7',True)
-            link(627,519,875,519,p,c,'sheet' if b<5 else 'cross')
-            tx(1110,583,state,174,c,'n')
-            tx(1477,506,['','held:A7','taken','key_mismatch','key_mismatch','unknown'][b],39,I,'m',limit=427)
-            line(1289,549,1660,549,c,3)
-            tx(1477,622,['','占座成功','已被占用','同键不同座','不要重试','结果未知'][b],37,c,'b')
-            focus(1110,525,271,187,p,c)
-        else:
-            for j,(txt,n,c) in enumerate([('成功','201',J),('冲突','409',R),('未知','504',N)]):
-                x=[400,1128,1454][j] if b<8 else 390+563*j
-                tx(x,535,n,137,c,'n');tx(x,651,txt,42,c,'b')
-                if b>=8:tx(x,753,['展示座位','按原因处理','保留原键，查单'][j],33,I)
-            if b<8:focus(1296,521,693,337,p,R);tx(1296,759,'都重新购买？',39,R,'b')
-            else:focus(1516 if b==8 else 950,532,352,334,p,N if b==8 else R)
-        message(['','返回座位信息','让用户换座','检查键与请求内容','修正申请再提交','暂时无法判断结果','真假值丢掉了未知状态','误把未知当失败，可能重复购买','让结果未知有自己的处理流程','每个结果都对应一个行动'][b],b)
-    elif i==7:
-        if b<4:
-            for j,name in enumerate(['Main.cj','Kit.cj','Ledger.cj']):
-                y=375+j*162;paper(310,y,.56,'仓颉',J,0,'CJ');tx(421,y+15,name,32,I,'m','l')
-                link(644,y,848,541,p if b>=2 else 0,J,'dot')
-            server(976,533,.84,J);label(976,730,'cjc 1.0.6')
-            link(1115,548,1358,548,p if b>=2 else .1,C,'sheet')
-            paper(1521,533,1.01,'theatre',N,4,'程序')
-            if b in (1,3):tag(988,317,'stdx 1.0.6.1',N)
-            message(['三个源文件','额外安装 stdx','编译、导入和链接','编译找声明，运行找动态库'][b],b)
-        else:
-            paper(350,536,1.08,'theatre',N,-4,'程序')
-            for j in range(2):
-                y=383+j*322
-                if j==1 and b<6:continue
-                cc=J if j else (S if b>=7 else K)
-                link(508,536,940,y,p,cc,'sheet' if b<7 else ('cross' if j==0 else 'dot'))
-                server(1097,y,.86,cc,'off' if b>=7 and j==0 else 'ok')
-                tx(1319,y-14,['库存进程','订票进程'][j],39,I,'b','l')
-                tx(1321,y+49,['127.0.0.1:8101','127.0.0.1:8100'][j],30,cc,'m','l')
-                if (b in [4,5,7] and not j) or (b>=6 and b!=7 and j):focus(1097,y,264,211,p)
-            message(['启动库存角色','库存  /  8101','再启动订票角色','进程隔离 · 停库存，入口仍在','入口存活不保证请求完成','存活与就绪是两个问题'][b-4],b)
-    elif i==8:
-        if b<2:
-            flow([('doc','调用者','业务','输入',1.1),('tower','库函数','','',1.1),('doc','返回值','结果','输出',1.1)],b,p,t,b,(N,J,C),['sheet','tick']);message(['调用方决定何时执行','调用函数，取回结果'][b],b)
-        elif b<6:
-            if b==2:paper(366,515,1.15,'/book',J,-5,'闭包')
-            else:phone(366,512,.98,'提交预订',J,t)
-            panel(757,332,457,367)
-            tx(986,415,'路由表',39,J,'s')
-            for j,z in enumerate(['/book','/hold']):r(813,465+j*97,344,72,P if j==0 else BG,9);tx(983,516+j*97,z,39,I,'m')
-            server(1580,522,1.04,N)
-            link(525,514,740,514,p,J,'sheet' if b<5 else 'dot')
-            link(1220,514,1427,514,p,N,'tick' if b>=4 else None)
-            label(1580,746,'业务函数')
-            message(['先注册处理函数','请求到达','框架查表，执行回调','控制反转 · 框架决定何时调用你'][b-2],b)
-        else:
-            flow([('tower','网络协议','','',1.08),('doc','框架适配层','Kit.cj','校验',1.14),('seat','领域规则','A7','ok',1.15)],b,p,t,[1,1,0,2][b-6],(N,J,C),['sheet','tick'])
-            message(['统一校验与响应','对照 NaiveToolkit · 校验、日志和依赖注入','跟随一次真实请求选择组件','换掉协议，业务规则仍能独立检验'][b-6],b)
 # The left-hand window always displays the actual program, including its line numbers.
 CODE={
+7:('Main',[(33,34),(35,36),(37,37),(38,38),(38,38),(39,39),(40,40),(42,42),(44,46),(45,45)],
+['账本的生命周期与库存进程相同','库存监听 8101','为 /hold 注册动作','先调用账本','重放不增加座位','延迟开关只用于实验','等候在写入之后','闭包把原结果交回框架','给查询单独的路由','用 /count 核对副作用']),
 9:('Main',[(50,50),(51,51),(51,51),(52,53),(54,54),(55,55),(54,56),(57,57),(54,55),(51,51)],
 ['启动订票进程','创建一个共享客户端','同一目标，连接上限 40','本机 8100 端口','登记 /book','捕获外层 client','已注册，未被调用','第一份申请到达','换一份申请','第二次仍复用客户端']),
 10:('Kit',[(20,21),(21,21),(25,27),(23,26),(25,25),(25,25),(31,33),(35,35),(37,37),(20,21)],
@@ -560,7 +319,7 @@ CODE={
 11:('Kit',[(28,28),(29,30),(25,25),(31,33),(32,32),(32,32),(32,32),(31,32),(35,35),(37,37)],
 ['错误的请求方法','只允许 POST','漏填操作键','拒绝无效请求','两个座位请求头','两行，两个值','歧义可能导致错座','只接收一个合法值','进入业务函数','同时验证状态变化']),
 12:('Main',[(5,6),(7,8),(9,10),(9,9),(9,10),(12,12),(12,12),(15,15),(24,25),(25,25)],
-['入口也能成为客户端','下游路径 /hold','哪个字段不能变？','换键就像发起新申请','原键通过两跳网络','读取等待 300 毫秒','还有排队和建连','发送后独立执行','一边超时，一边写完','结果未知']),
+['入口也能成为客户端','下游路径 /hold','操作键与座号','换键就像发起新申请','原键通过两跳网络','读取等待 300 毫秒','还有排队和建连','发送后独立执行','504 表示入口读取超时','结果未知']),
 14:('Ledger',[(19,20),(21,21),(27,33),(21,21),(21,21),(25,25),(25,25),(22,22),(22,23),(19,19)],
 ['沿着同一段函数走三遍','第一次，查无此键','新占用，保存回执','第二次，命中旧记录','拆出座位和结果','原样返回','幂等 · 一次效果','第三次，改了座位','拒绝复用原键','实际业务需要账户隔离']),
 31:('exercise',[(33,36),(37,38),(39,39),(41,41),(12,14),(19,19),(43,44),(43,44),(19,20),(18,23)],
@@ -570,7 +329,8 @@ def source(name):
     return Path('../lab/'+('' if name=='exercise' else 'src/')+name+'.cj').read_text().splitlines()
 def codeview(i,b,p):
     name,spans,calls=CODE[i];rows=source(name);lo,hi=spans[b]
-    if i==9:st,en=50,58
+    if i==7:st,en=(33,41) if b<6 else (36,44) if b<8 else (40,48)
+    elif i==9:st,en=50,58
     elif i==10:st,en=(20,27) if b<6 or b==9 else (31,38)
     elif i==11:st,en=(25,33) if b<=7 else (31,38)
     elif i==12:st,en=(5,13) if b<7 else (14,22) if b==7 else (21,29)
@@ -604,7 +364,34 @@ def editor(i,b,t,p,k):
     # Right-hand runtime illustrations use the arguments and results associated with the current line.
     ov(x,541,241,224,'DFEADD')
     tx(x,852,m,34,J,'b',limit=533)
-    if i==9:
+    if i==7:
+        if b<3:
+            if b==0:
+                db(x,535,1.3,K,'0');arc(x,524,202,195,137,340*ease(p),J,5)
+            if b==1:
+                server(x,502,1.08,N,'ok')
+                r(x-170,671,340*ease(p),58,N,22)
+                tx(x,712,'127.0.0.1:8101',32,I if p<.55 else WHT,'m',op=ease((p-.44)*3))
+            if b==2:
+                db(x+65,559,.86,K,'0');paper(x-135+58*ease(p),448,.82,'/hold',N,7-12*p,'闭包')
+        elif b<=4:
+            seat(x,508,1.13,C,'A7',b==4 or p>.46)
+            tag(x,719,'计数  '+('1' if b==4 or p>.46 else '0'),J)
+            if b==4:ticket(x,475+83*ease(p),.60,-11+14*p,'A7','K7','重放')
+            else:paper(x-130+95*ease(p),385+136*ease(p),.41,'K7',N,0,'A7')
+        elif b<7:
+            watch(x,496,1.08,p if b==6 else 0,str(round(900*p) if b==6 else 0)+' ms')
+            tag(x,717,'X-Lab-Slow = 1' if b==5 else '库存计数  1',N if b==5 else J)
+            if b==5:focus(x,714,263,69,p,N)
+        elif b==7:
+            ticket(x,432+106*ease(p),.78,19-25*ease(p),'A7','K7','已占座')
+            tag(x,699,'201   held:A7')
+        else:
+            db(x,503,1.13,K,'1')
+            tag(x,728,'GET  /count',J)
+            link(x-185 if b==8 else x+185,336,x+185 if b==8 else x-185,336,p,N if b==8 else J,'dot')
+            if b==9:focus(x,506,142,96,p,N)
+    elif i==9:
         if b in (0,1,2,3,9):
             server(x,521,1.08,J,'ok' if b in (1,9) else '')
             if b==2:
@@ -1135,3 +922,260 @@ def operations(i,b,t,p,k):
         if b in [5,6]:tag(1406,280,'10 倍',R)
         if b>=7:focus(692,657,147,48,p,C)
         message(['95% 与 5% 的流量分配','旧版 · 千分之二','新版 · 百分之二','两个分组共 58 次超时','整体 0.29%','新版超时比例是旧版的 10 倍','暂停放量，进一步核对原因','热门场次可能干扰比较','按场次、时段分组，再看追踪','回滚后仍需对账'][b],b)
+
+# Re-use exactly the values returned by path_test.py. The blocking points are
+# edited for legibility. No elapsed wall-clock measurements are inferred.
+@lru_cache(None)
+def observation():
+    import json
+    return json.loads(Path('../lab/evidence.json').read_text())
+
+def service(x,y,color,name,route,q,up=True,halo=1,z=1):
+    at(x,y,z)
+    dot(0,0,190,color,.079)
+    if halo:
+        arc(0,0,183,183,-125+10*q,320*ease(q),color,3,.64)
+        a=(-125+10*q+320*ease(q))*pi/180
+        dot(183*cos(a),183*sin(a),9,color)
+    server(-6,-4,1.1,color if up else S,'ok' if up else 'off')
+    tx(0,264,name,47,I,'s')
+    tx(0,320,route,31,color if up else R,'m')
+    end()
+
+def tour(b,t,p,k):
+    got=observation()
+    if b==9:
+        tx(98,117,'先看订票入口',58,I,'s','l')
+        tx(103,191,'Main.cj   /   booking()',32,N,'m','l')
+        codeview(9,0,p)
+        server(1558,516,1.28,J,'ok')
+        tag(1559,729,'监听 8100')
+        return
+    if b in (1,2):
+        tx(99,134,'服务按职责拆分' if b==1 else '独立进程，用接口协作',63,I,'s','l')
+        tx(1816,126,'CANGJIE   /   1.0.6',28,J,'m','r')
+        line(102,182,1816,182,F,2)
+        for j,x in enumerate([498,1422]):
+            c=[J,N][j]
+            r(x-325,292,650,433,c,46,.078)
+            title=['订票服务','库存服务'][j]
+            tx(x,371,title,47,I,'s')
+            if b==1:
+                server(x-94,518,.79,c)
+                q=ease(2*p-j*.81)
+                if j:seat(x+118,529,.60+.14*q,C,'A7',p>.6)
+                else:paper(x+117-48*q,504,.65,'K7',J,-8+18*q,'A7')
+                tx(x,683,['接收预订请求','决定座位归属'][j],37,c,'b')
+                if j==0 and p<.5 or j==1 and p>=.5:focus(x,508,649,433,(p*2)%1,c)
+            else:
+                server(x,513,.91,c,'ok')
+                tx(x,681,['8100   /book','8101   /hold'][j],35,c,'m')
+                tx(x,792,['./theatre booking','./theatre inventory'][j],32,I,'m')
+        if b==2:
+            link(836,543,1088,543,p,J,'sheet')
+            tx(961,453,'HTTP',34,N,'m')
+            message('示例用同一个可执行文件，分别启动两个角色',b,y=899)
+        else:
+            link(836,518,1088,518,p,N,'dot')
+            message('同一场次，同一个座位，最多只有一份有效预订',b,y=865)
+        return
+    if b==0:
+        tx(960,105,'C A N G J I E     /     1.0.6',32,J,'m')
+        tx(960,239,'仓颉微服务开发',96,I,'s')
+        for z in (-1,1):
+            star(960+z*393,202,.97+.14*sin(t*2),Y)
+            line(960+z*429,202,960+z*524,202,J,2,.35)
+        for j in range(4):
+            x=140+j*55
+            leaf(x,615+5*sin(t+j),1.01+j*.2,-58+j*16,[K,M,E,M][j])
+            leaf(1920-x,615+5*sin(t+j),1.01+j*.2,58-j*16,[K,M,E,M][j])
+        service(493,514,J,'订票服务','8100  /book',p if b!=1 else min(p*2,1),halo=b!=1 or p<.55,z=.91)
+        service(1427,514,N,'库存服务','8101  /hold',p if b!=1 else max(0,2*p-1),halo=b!=1 or p>.38,z=.91)
+        link(703,492,1217,492,p,J,'sheet')
+        link(1217,573,703,573,(p+.40)%1,N,'dot')
+        tx(960,410,'HTTP',35,I,'m')
+        message('从一次请求到独立发布',b,y=891)
+        return
+    tx(103,110,'沿一次请求看服务边界',62,I,'s','l')
+    tx(1801,101,'CANGJIE   /   1.0.6',28,J,'m','r')
+    line(108,157,1812,157,F,2)
+    offline=b>=6
+    phone(259,493,.9,'确认预订' if b==3 else '等待回执' if b==4 else '预订成功' if b==5 else '再试一次' if b==6 else '服务异常',R if b>=7 else J,t)
+    label(250,770,'客户端')
+    service(863,467,J,'订票服务','8100  /book',p,halo=b in (3,4,6,7,8),z=.91)
+    service(1588,467,N if not offline else R,'库存服务','8101  /hold',p,up=not offline,halo=b in (4,5,6),z=.91)
+    if b==3:
+        link(419,487,650,487,p,J,'sheet')
+        tag(544,349,'K7    /    A7',N)
+        dash(1077,487,1371,487,F)
+    elif b==4:
+        link(419,487,650,487,p,K,'dot')
+        link(1077,487,1371,487,p,J,'sheet')
+        tag(1220,349,'K7    /    A7',N)
+    elif b==5:
+        link(1370,477,1068,477,min(1,p*2.05),J,'tick')
+        if p>.36:link(650,477,419,477,(p-.36)*1.56,J,'tick')
+        tag(1217,342,str(got['initial']['status'])+'  '+got['initial']['body'])
+        tag(1588,227,'已占座   '+str(got['initial']['count']))
+    else:
+        link(419,478,650,478,p,J,'sheet' if b==6 else 'cross')
+        link(1077,478,1371,478,p,R,'cross',stop=.74)
+        tag(1588,220,'进程停止',R)
+        if b>=7:tag(540,342,str(got['inventory_down'][0])+'   unknown',R)
+        if b==8:
+            arrow(1448,228,473,228,R,3)
+            dot(lerp(1448,473,ease(p)),228,13,R)
+    message(['K7 标识一次操作，A7 标识一个座位','入口转发操作键和座号','成功答复与库存计数相符','只停止库存进程','入口在线，下游不可用','故障会沿调用链影响用户'][b-3],b,y=887)
+
+def matrix(b,t,p,k):
+    rows=observation()['cases']
+    active=[-1,0,0,0,1,1,2,2,3,3][b]
+    xs=[206,415,613,877,1202,1610]
+    panel(104,294,1712,477,WHT,22)
+    r(104,294,1712,90,I,22);r(104,349,1712,35,I)
+    for x,h in zip(xs,['次序','操作键','座位','延迟回包','HTTP 结果','占座数']):
+        tx(x,352,h,32,WHT,'b')
+    for j,row in enumerate(rows):
+        y=430+j*94
+        if j:line(132,y-46,1788,y-46,F,1.5)
+        tx(xs[0],y+13,'0'+str(j+1),37,S,'m')
+        if j>active:continue
+        c=[R,J,N,N][j]
+        if j==active:
+            u=1 if b in (2,3,5,7,9) else ease(p*1.58)
+            r(290,y-39,715*u,78,c,10,.09)
+            if b in (2,5,7,9):r(1010,y-39,442*ease(1.7*p),78,c,10,.1)
+        for i,key in enumerate(('key','seat')):
+            tx(xs[i+1],y+14,row[key],39,I,'m')
+        tx(xs[3],y+13,'900 ms' if row['delay'] else '0 ms',33,R if row['delay'] else S,'m')
+        if j<active or b in (2,3,5,7,9):
+            tx(xs[4]+14,y+12,'%s   %s'%(row['status'],row['body']),34,c,'m',limit=414)
+        if j<active or b==3 or b in (5,7,9) and p>.46:
+            tx(xs[5],y+14,row['count'],42,J,'m')
+            if j==active:check(1719,y,.51*ease(p*2.1),J)
+        elif j==active:tx(xs[5],y+14,'?',40,S,'m')
+    if b==0:
+        r(132,392,1650,351,WHT,10)
+        server(448,555,.91,J);db(1458,555,.96,K,'0')
+        link(608,565,1283,565,p,J,'dot')
+        tx(949,505,'GET   /count',35,I,'m')
+        tx(949,654,'200    0',39,J,'m',op=ease(p*2))
+    if b in (1,4,6,8):
+        q=cl(.89*p)
+        paper(lerp(345,986,q),257,.27,rows[active]['key'],N,4*sin(t),rows[active]['seat'])
+    if b==3:focus(1610,430,87,53,p)
+    if b==7:focus(613,618,128,51,p,R)
+    if b==9:focus(415,712,128,51,p,N)
+    message(['实测    /    两个仓颉进程，初始计数 0','开启回包延迟','超时后，另发一次查询','第一次已经占座','原键、原座位，取消延迟','重放旧答复，没有新增占用','保留键，改座位','同一操作键不能换参数','换一个键，申请原座位','状态码相同，调用方的下一步不同'][b],b,y=883)
+
+def adapter(b,t,p,k):
+    # Same distinction in both services, with a single dispatch path for each.
+    if b<5:
+        for j in range(2):
+            y=388+260*j
+            c=[J,N][j]
+            server(220,y,.60,c)
+            tx(222,y+121,['订票','库存'][j],30,I,'b')
+            for col,(x,word) in enumerate(zip((540,878,1241,1602),
+                    [['/book','读取参数','转发预订','返回答复'],['/hold','读取参数','执行占座','返回答复']][j])):
+                uniform=col!=2
+                emph=(b==1 and uniform) or b in [2,4] and not uniform or b==3 and col<2
+                if emph:
+                    r(x-133,y-69,266,138,c,22,.13)
+                    focus(x,y,238,103,p,c)
+                r(x-115,y-45,230,90,(c if b>=2 and not uniform else WHT),16)
+                tx(x,y+12,word,33,WHT if b>=2 and not uniform else I,'m' if col==0 else 'b')
+                start=[312,663,1001,1364][col]
+                q=cl(p*4-col*.92)
+                arrow(start,y,x-128,y,S,2.6)
+                if q>0 and q<1:dot(lerp(start,x-128,q),y,13,c)
+            if b==4:
+                paper(lerp(1029,1100,ease(p)),y-108,.27,'func',c,-9+16*p,'动作')
+        if b in (1,3):tag(881,798,'共用   bind',J)
+        message(['同一条处理流程，两组不同职责','收发和校验可以共享','各自保留业务动作','把协议细节收进绑定函数','把不同的行为作为参数传入'][b],b,y=906)
+        return
+    names=['HTTP 库','绑定函数','业务动作']
+    details=['接收与发送','校验与映射','转发或占座']
+    if b==7:details=['服务启动','闭包捕获','共享客户端']
+    if b==8:details=['新渠道','共用接口','同一份库存']
+    for j,x in enumerate((327,957,1587)):
+        c=[N,J,C][j]
+        active=j==[2,1,1,0,2][b-5]
+        dot(x,498,191,c,.075)
+        if active:arc(x,498,187,187,-105,351*ease(p),c,5)
+        if j==0:
+            if b==8:phone(x,497,.69,'提交预订',N,t)
+            else:server(x,500,1.03,N)
+        elif j==1:
+            paper(x,493,1.07,'Kit.cj',J,-7+8*ease(p),'bind')
+            if b==7:server(x+61,528,.55,N)
+        elif b==7:server(x,498,.85,C)
+        else:seat(x,515,1.06,C,'A7',p>.4)
+        tx(x,747,names[j],40,I,'s')
+        tx(x,805,details[j],31,c if j!=2 else R,'b')
+    up=b!=6 or p<.55
+    for j in range(2):
+        x=550+630*j;v=x+184
+        q=cl((p if up else (p-.55)/.45)*2-(j if up else 1-j))
+        link(x if up else v,495,v if up else x,495,q,J if up else N,'sheet' if up else 'tick')
+    message(['控制反转   /   框架调用业务动作','请求进入时校验，答复返回时映射','启动时装配依赖，处理时复用','协议和校验可以复用','库存独占写权限'][b-5],b,y=909)
+
+def review(b,t,p,k):
+    if b==9:
+        tx(960,378,'把规则放到能验证它的地方',68,I,'s')
+        for j,(x,w) in enumerate(zip([413,961,1509],['规则','归属','证据'])):
+            q=ease(p*3-j*.52)
+            if j:line(x-409,563,x-409+267*q,563,J,4)
+            dot(x,563,116,J,.09);arc(x,563,111,111,-93,359*q,J,5)
+            tx(x,583,w,51,I,'s')
+        tx(960,825,'github.com/SunriseSummer/Microservices',31,N,'m')
+        return
+    if b<5:
+        for j in range(2):
+            y=383+j*323
+            if j==0:phone(238,y,.56,'提交预订',N,t)
+            else:paper(238,y,.84,'自助机',J,0,'A7')
+            tx(392,y-32,['手机端','自助机'][j],30,I,'b','l')
+            link(384,y+8,714,522+62*j,p if b!=3 else cl(p*1.7),[N,J][j],'sheet','K7' if b!=3 or not j else 'K8')
+        service(936,530,J,'订票服务','/book',p,halo=b in (1,2),z=.83)
+        service(1560,530,N,'库存服务','/hold',p,halo=b in (3,4),z=.83)
+        link(1124,518,1378,518,p,J,'sheet')
+        if b==2:tag(936,292,'入口升级',J);tag(1560,292,'接口不变',N)
+        elif b==3:tag(1560,292,'有效占用   1',J)
+        elif b==4:
+            link(1378,637,1124,637,p,R if p<.48 else J,'cross' if p<.48 else 'tick')
+            tag(1245,315,'原键重放',J)
+    else:
+        if b==5:
+            server(346,490,1.08,S if p<.55 else J,'off' if p<.55 else 'ok')
+            db(960,494,1.32,K,'1');ticket(1545,492,.81,-7+12*p,'A7','K7','持久回执')
+            link(534,516,768,516,p,J,'dot')
+            link(1136,516,1303,516,p,N,'tick')
+            for x,w in zip([346,960,1545],['进程重启','持久化存储','恢复原结果']):label(x,773,w)
+        elif b==6:
+            for j in range(2):
+                y=367+j*300
+                mail(299,y,.95,Y,-5);tag(484,y,'K7',N);link(592,y,795,513,p,[J,R][j],'dot' if not j else 'cross')
+            db(965,513,1.15,K,'1');link(1131,513,1395,513,p,J,'tick')
+            tx(1564,560,'1',149,J,'n')
+            for x,w in zip([342,965,1564],['两次投递','按事件编号去重','一次效果']):label(x,790,w)
+        elif b==7:
+            for j,y in enumerate((403,651)):
+                tx(294,y+15,['手机端','自助机'][j],43,I,'s')
+                for h,x in enumerate((534,1190)):
+                    w=[.62,.88,.84,.51][2*j+h]
+                    tx(x,y-69,['成功率','请求耗时'][h],30,S,'b','l')
+                    r(x,y-30,505,75,F,16,.65);r(x,y-30,505*ease(p*1.55)*w,75,[J,N][j],16)
+        else:
+            for j,(x,lbl,detail) in enumerate(zip((358,960,1562),('业务规则','服务归属','验收证据'),('每座至多一份','库存统一裁决','并发后核对计数'))):
+                q=cl(p*3.1-j)
+                dot(x,492,177,J,.079)
+                if j==0:seat(x,493,1.12,C,'A7',True)
+                if j==1:server(x,493,1.12,J,'ok')
+                if j==2:db(x,493,1.16,K,'1')
+                arc(x,492,182,182,-106,357*ease(q),J,4)
+                label(x,748,lbl,detail)
+    message(['设计推演   /   接入第二个渠道','两种客户端，一份接口契约','发布入口，库存保持不变','两个不同的操作键竞争同一座位','写入后断网，重试命中原回执','必须持久化   /   本课内存版重启后会丢失','两次投递，只更新一次','按渠道对照   /   示意数据','每一条规则都要有验收方法'][b],b,y=894)
+
+def architecture(i,b,t,p,k):
+    {1:tour,5:matrix,8:adapter,32:review}[i](b,t,p,k)

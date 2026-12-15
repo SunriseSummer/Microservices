@@ -1,4 +1,4 @@
-# 实验手册 · 最后一个座位
+# 实验手册 · 从一次请求到独立发布
 
 ## 1　准备运行环境
 
@@ -17,11 +17,13 @@ cjc -v
 bash check.sh
 ```
 
+本次在 Linux x86-64 以 [stdx v1.0.6.1 源码](https://github.com/cangjielanguage/cangjie_stdx/tree/v1.0.6.1)构建动态库，设置 NO_ASPECTCJ=1 跳过课程未使用的编译器插件。使用源码构建时，将 STDX 指向安装产物 target/linux_x86_64_cjnative/dynamic/stdx。更多构建信息见[核验记录](../notes/verification.md)。
+
 每次打开新终端需要重新加载 SDK 的环境脚本和上述路径变量。若已安装工具链，直接让 STDX 指向包含 libstdx.net.http.so 的绝对目录即可。测试须能绑定本机 8100 和 8101。不要同时启动手工实验与自动测试。
 
 ## 2　先猜，再运行
 
-运行 [check.sh](check.sh) 会构建三个仓颉源文件，执行 [verify.py](verify.py) 并启动两个独立的进程，随后运行 [outbox.py](outbox.py)。两个程序各打印一次 PASS。[verified.txt](verified.txt) 是本次构建及断言输出。测试结束时只回收本次启动的子进程，临时数据库会自动清理。
+运行 [check.sh](check.sh) 会构建三个仓颉源文件，然后分别执行 [调用链实验](path_test.py)、[HTTP 测试](verify.py) 和 [独立 SQLite 实验](outbox.py)。三组测试各打印一次 PASS。[verified.txt](verified.txt) 是本次构建及断言输出。测试结束时只回收本次启动的子进程，临时数据库会自动清理。
 
 | 操作 | 预期现象 | 怎样解释 |
 |---|---|---|
@@ -34,6 +36,10 @@ bash check.sh
 | 32 个线程重放 K7 | 32 份成功答复，计数 1 | 读同一份回执 |
 | 32 个新键争 A8 | 1 份成功，31 份冲突，计数 2 | 座位归属只有一个 |
 | 停掉库存，随后重启 | 停机时 502，重启后计数 0 | 进程内状态不能跨重启保存 |
+
+### 复现视频的两个实验
+
+先看 [path_test.py](path_test.py)。第一轮先预订，单独重启订票入口，重新提交时得到原结果。再停掉库存，请求将得到 502。第二轮从空库存重新开始，连续提交表中的四笔请求，每笔之后都独立核对计数。普通运行自动对照 [evidence.json](evidence.json)。只有需要改动教学数据时，才运行 `python3 path_test.py --record` 并重新渲染对应镜头。
 
 ### 手工复现
 
@@ -48,6 +54,8 @@ curl -i -X POST http://127.0.0.1:8100/book -H 'Idempotency-Key: K7' -H 'X-Seat: 
 curl -i http://127.0.0.1:8101/count
 curl -i -X POST http://127.0.0.1:8100/book -H 'Idempotency-Key: K7' -H 'X-Seat: A7'
 curl -i -X POST http://127.0.0.1:8100/book -H 'Idempotency-Key: K7' -H 'X-Seat: A8'
+curl -i -X POST http://127.0.0.1:8100/book -H 'Idempotency-Key: K8' -H 'X-Seat: A7'
+curl -i http://127.0.0.1:8101/count
 kill "$booking_pid" "$inventory_pid"
 ```
 

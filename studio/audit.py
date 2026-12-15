@@ -22,7 +22,7 @@ with av.open('../film/Microservices.mp4') as obj:
   decoded=data.to_ndarray(format='rgb24')[::4,::4].astype(float)
   errors.append((np.mean(abs(original-decoded)),t))
 print('matched',len(errors),'missed',list(sample)[:20],'worst error',max(errors),flush=True)
-assert len(errors)==320 and not sample and max(errors)[0]<7
+assert len(errors)==10*len(shots) and not sample and max(errors)[0]<7
 
 
 # Sample only the teaching area, omitting the title band and subtitles.

@@ -59,14 +59,14 @@ def make():
     with sf.SoundFile(OUT/'mixdown.wav',mode='w',samplerate=SR,channels=2,subtype='PCM_24') as target:
         for order,s in enumerate(data,1):
             i=s['sid']
-            first=(i-1)%4==0; last=i==32
-            lead=1.7 if i==1 else (1.05 if first else .38)
+            first=(i-1)%4==0; last=i==len(data)
+            lead=.35 if i==1 else (1.05 if first else .38)
             x,rate=sf.read(f'voice/{i:02}.mp3')
             x=signal.resample_poly(x,SR,rate)
             x=signal.sosfilt(signal.butter(2,66,fs=SR,btype='highpass',output='sos'),x)
             x*=.088/np.sqrt(np.mean(x*x))
             x=.81*np.tanh(x*1.42)
-            frames=math.ceil((lead+len(x)/SR+(4.1 if last else .42 if i%4==0 else .03))*FPS)
+            frames=math.ceil((lead+len(x)/SR+(2.6 if last else .42 if i%4==0 else .03))*FPS)
             subs,beats=cue(s,i,lead)
             s.update(i=i,frames=frames,base=base,subs=subs,beats=beats)
             if first:chapters.append([base,s['name']])
@@ -104,6 +104,6 @@ def make():
     Path('../film/Microservices.zh-CN.srt').write_text('\n'.join(captions))
     Path('../film/chapters.txt').write_text('\n'.join(timeline)+'\n')
     ends=chapters[1:]+[[base,'']]
-    (OUT/'chapters.txt').write_text(';FFMETADATA1\ntitle=最后一个座位 · 仓颉微服务开发\nartist=SunriseSummer\n'+''.join(f'[CHAPTER]\nTIMEBASE=1/24\nSTART={a}\nEND={b}\ntitle={name}\n' for (a,name),(b,_) in zip(chapters,ends)))
+    (OUT/'chapters.txt').write_text(';FFMETADATA1\ntitle=仓颉微服务开发 · 从一次请求到独立发布\nartist=SunriseSummer\n'+''.join(f'[CHAPTER]\nTIMEBASE=1/24\nSTART={a}\nEND={b}\ntitle={name}\n' for (a,name),(b,_) in zip(chapters,ends)))
     print(stamp(base/FPS),len(captions),'captions',base,'frames')
 if __name__=='__main__':make()
